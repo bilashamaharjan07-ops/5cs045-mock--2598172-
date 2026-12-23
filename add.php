@@ -12,8 +12,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 	} elseif(!is_numeric($rating) || $rating === ''){
 		$error = 'Enter a valid rating';
 	} else {
-		$stmt = $pdo->prepare('INSERT INTO exam_movies (movieID, title, rating) VALUES (?, ?, ?)');
-		$stmt->execute([$movieID, $title, $rating]);
+		$stmt = $pdo->prepare('INSERT INTO exam_movies (title, rating) VALUES (?, ?)');
+		$stmt->execute([$title, $rating]);
 		header('Location: index.php');
 		exit;
 	}
@@ -31,7 +31,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 		<p><?= htmlspecialchars($error)?></p>
 	<?php endif; ?>
 	<form method="post">
-		<p>Title: <input type="text" name="name" value="<?=htmlspecialchars($title)?>">
+		<p>Title: <input type="text" name="title" value="<?=htmlspecialchars($title)?>">
 		<p>Rating: <input type="text" name="rating" value="<?=htmlspecialchars($rating)?>"></p>
 		<button type="submit">ADD</button>
 	</form>	
