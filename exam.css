@@ -1,0 +1,7 @@
+.card{
+	border: 1px solid black;
+	width: 150px ;
+	display: inline-grid;
+	grid-column: 1fr 1fr 1fr ;
+	gap: 30px;
+}
